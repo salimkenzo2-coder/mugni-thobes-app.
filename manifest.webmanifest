@@ -1,0 +1,13 @@
+{
+  "name": "Mugni Thobes",
+  "short_name": "Mugni Thobes",
+  "description": "Mugni Thobes shopping app",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1017",
+  "theme_color": "#0b1017",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src":"mugni-shop-promo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

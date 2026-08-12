@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mugni Thobes — premium thobes, scents and more in Uganda.">
+<title>Mugni Thobes | Shopping App</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#d6b36a;--dark:#0b1017;--panel:#151d28;--line:#2a3545;--muted:#aab4c2}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f6f8;color:#17202b;line-height:1.5}
+.topbar{background:#111827;color:#dfe5ee;font-size:13px;padding:8px 20px}
+.topbar-inner{max-width:1250px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.header-main{max-width:1250px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-size:24px;font-weight:900;color:#111827;white-space:nowrap}
+.logo span{color:#b58b3f}
+.search{flex:1;display:flex;border:1px solid #d5dbe3;border-radius:8px;overflow:hidden;background:#fff}
+.search input{flex:1;border:0;padding:12px 14px;outline:none;font-size:15px}
+.search button{border:0;background:var(--gold);padding:0 20px;font-weight:800;cursor:pointer}
+.header-links{display:flex;gap:15px;align-items:center;white-space:nowrap}
+.header-links a{color:#17202b;text-decoration:none;font-weight:700;font-size:14px}
+.nav{border-top:1px solid #edf0f3}
+.nav-inner{max-width:1250px;margin:auto;padding:11px 20px;display:flex;gap:8px;overflow:auto}
+.nav a{color:#202936;text-decoration:none;padding:8px 13px;border-radius:6px;white-space:nowrap;font-weight:700;font-size:14px}
+.nav a:hover,.nav a.active{background:#f0eadf;color:#8b682d}
+.location-strip{background:#1b2430;color:#fff}
+.location-inner{max-width:1250px;margin:auto;padding:10px 20px;display:flex;justify-content:center;gap:9px;align-items:center;font-weight:800}
+.location-inner span{color:var(--gold)}
+.hero{background:linear-gradient(135deg,#0b1017,#202a38);color:#fff}
+.hero-inner{max-width:1250px;margin:auto;padding:55px 20px;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:10px 0 17px}
+.hero p{color:#c8d0db;font-size:17px;max-width:650px}
+.eyebrow{color:var(--gold)!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.5px}
+.btn{display:inline-block;margin-top:24px;background:var(--gold);color:#111;padding:13px 21px;border-radius:7px;text-decoration:none;font-weight:900}
+.hero img{width:100%;height:450px;object-fit:cover;border-radius:14px;border:1px solid #3a4657}
+section{max-width:1250px;margin:auto;padding:48px 20px}
+.title{text-align:center;margin-bottom:28px}
+.title h2{font-size:34px;color:#17202b}
+.title p{color:#6f7b89;margin-top:5px}
+.category-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.pill{border:1px solid #d7dde5;background:#fff;color:#273240;border-radius:22px;padding:9px 15px;cursor:pointer;font-weight:800}
+.pill:hover,.pill.active{background:#17202b;color:#fff;border-color:#17202b}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid #e0e5eb;border-radius:10px;overflow:hidden;box-shadow:0 2px 9px rgba(20,30,40,.05);transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(20,30,40,.1)}
+.card-media{height:280px;background:#f3f0e8;display:flex;align-items:center;justify-content:center}
+.card img,.card video{width:100%;height:100%;object-fit:cover}
+.card-body{padding:16px}
+.card h3{font-size:17px;margin-bottom:7px;color:#17202b}
+.card p{color:#687586;font-size:14px}
+.price{color:#a2772d!important;font-weight:900!important;margin-top:8px}
+.order{display:block;text-align:center;margin-top:13px;background:#17202b;color:#fff;padding:10px;border-radius:6px;text-decoration:none;font-weight:800;font-size:14px}
+.order:hover{background:#0d1117}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.info-card{background:#fff;border:1px solid #e0e5eb;border-radius:10px;padding:24px}
+.info-card h3{margin-bottom:8px}
+.info-card p{color:#687586}
+.contact{background:#17202b;color:#fff;border-radius:12px;padding:35px;text-align:center}
+.contact h2{font-size:32px}
+.contact p{color:#c8d0db;margin-top:8px}
+.numbers{margin-top:18px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.numbers a{color:#111;background:var(--gold);text-decoration:none;padding:10px 15px;border-radius:7px;font-weight:900}
+#manager{max-width:1250px;margin:auto;padding:20px}
+.manager-box{background:#fff;border:1px solid #e0e5eb;border-radius:12px;padding:25px}
+.manager-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.manager-box input,.manager-box textarea{width:100%;padding:12px;border-radius:7px;border:1px solid #ccd4de;background:#fff;color:#17202b}
+.manager-box textarea{min-height:90px;resize:vertical}
+.manager-box button{border:0;background:var(--gold);color:#111;padding:11px 16px;border-radius:7px;font-weight:800;cursor:pointer;margin-top:10px}
+.admin-row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #e2e6eb}
+.admin-row button{margin:0;padding:7px 10px}
+.admin-row .delete{background:#8f3434;color:#fff}
+footer{background:#111827;color:#9da8b7;text-align:center;padding:30px 20px}
+.mobile-menu{display:none}
+@media(max-width:950px){.products{grid-template-columns:repeat(3,1fr)}.header-main{flex-wrap:wrap}.search{order:3;flex-basis:100%}}
+@media(max-width:700px){
+.hero-inner{grid-template-columns:1fr;padding:40px 20px}.hero img{height:330px}
+.products{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}
+.header-links{display:none}.products .card-media{height:240px}
+.manager-grid{grid-template-columns:1fr}.admin-row{flex-wrap:wrap}.logo{font-size:20px}
+}
+@media(max-width:480px){.products{grid-template-columns:1fr}.products .card-media{height:300px}.topbar-inner{justify-content:center}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1017">
+<link rel="apple-touch-icon" href="mugni-shop-promo.png">
+
+<style> .qr-box{max-width:1250px;margin:24px auto;padding:28px 20px;text-align:center;background:#111827;color:#fff;border-radius:18px}.qr-box img{width:180px;height:180px;background:#fff;padding:10px;border-radius:12px}.qr-box h2{margin-bottom:8px}.qr-box p{color:#cbd5e1;margin-bottom:16px}.qr-box small{display:block;margin-top:10px;color:#94a3b8}</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>Welcome to Mugni Thobes</span>
+    <span>Uganda • Premium Thobes & Scents</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="header-main">
+    <div class="logo">MUGNI <span>THOBES</span></div>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search thobes, scents, deodorants, body sprays...">
+      <button onclick="runSearch()">Search</button>
+    </div>
+    <div class="header-links">
+      <a href="#contact">Contact</a>
+      <a href="#location">Location</a>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#products" class="active">All products</a>
+      <a href="#thobes">Thobes</a>
+      <a href="#mens">Men's scents</a>
+      <a href="#womens">Women's scents</a>
+      <a href="#deodorants">Deodorants</a>
+      <a href="#body-sprays">Body sprays</a>
+      <a href="#contact">Contact & location</a>
+    </div>
+  </nav>
+</header>
+
+<div class="location-strip" id="location">
+  <div class="location-inner">📍 <span>HAM SHOPPING GROUND</span> — BLOCK A, SHOP NO. 111</div>
+</div>
+
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">HAM Shopping Ground • Block A • Shop No. 111</p>
+      <h1>Style, Fragrance & Tradition.</h1>
+      <p>Shop our collection of traditional thobes, men's and women's scents, deodorants, body sprays and more. Order directly through WhatsApp.</p>
+      <a class="btn" href="#products">Shop our collection</a>
+    </div>
+    <img src="IMG_8648.JPG" alt="Traditional men's thobe">
+  </div>
+</section>
+
+<section id="products">
+  <div class="title">
+    <h2>All Products</h2>
+    <p>Discover products available at HAM Shopping Ground, Block A, Shop No. 111.</p>
+  </div>
+  <div class="category-pills">
+    <button class="pill active" onclick="filterCategory('All',this)">All products</button>
+    <button class="pill" onclick="filterCategory('Thobes',this)">Thobes</button>
+    <button class="pill" onclick="filterCategory('Men\'s scents',this)">Men's scents</button>
+    <button class="pill" onclick="filterCategory('Women\'s scents',this)">Women's scents</button>
+    <button class="pill" onclick="filterCategory('Deodorants',this)">Deodorants</button>
+    <button class="pill" onclick="filterCategory('Body sprays',this)">Body sprays</button>
+    <button class="pill" onclick="filterCategory('Other',this)">Other</button>
+  </div>
+  <div class="products" id="productGrid"></div>
+</section>
+
+<section id="thobes">
+  <div class="title"><h2>Thobes</h2><p>Elegant traditional wear for men.</p></div>
+  <div class="products" id="thobesGrid"></div>
+</section>
+
+<section id="mens">
+  <div class="title"><h2>Men's Scents</h2><p>Arabic and premium fragrances for men.</p></div>
+  <div class="products" id="mensGrid"></div>
+</section>
+
+<section id="womens">
+  <div class="title"><h2>Women's Scents</h2><p>Beautiful fragrances for every occasion.</p></div>
+  <div class="products" id="womensGrid"></div>
+</section>
+
+<section id="deodorants">
+  <div class="title"><h2>Deodorants</h2><p>Fresh everyday choices.</p></div>
+  <div class="products" id="deodorantsGrid"></div>
+</section>
+
+<section id="body-sprays">
+  <div class="title"><h2>Body Sprays</h2><p>Fresh body sprays for daily use.</p></div>
+  <div class="products" id="bodySpraysGrid"></div>
+</section>
+
+<section>
+  <div class="info-grid">
+    <div class="info-card"><h3>🛍️ Shop</h3><p>Find us at HAM Shopping Ground, Block A, Shop No. 111.</p></div>
+    <div class="info-card"><h3>💬 Easy Ordering</h3><p>Choose a product and send your order directly to WhatsApp.</p></div>
+    <div class="info-card"><h3>✨ New Arrivals</h3><p>Check back for new thobes, perfumes, deodorants and body sprays.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>Contact & Location</h2>
+    <p>HAM SHOPPING GROUND — BLOCK A, SHOP NO. 111</p>
+    <div class="numbers">
+      <a href="https://wa.me/256701707471">WhatsApp: +256 701 707 471</a>
+      <a href="https://wa.me/256703851340">WhatsApp: +256 703 851 340</a>
+      <a href="tel:+256783690683">MTN: +256 783 690 683</a>
+      <a href="https://www.tiktok.com/@mugnithobes1scents" target="_blank" rel="noopener">TikTok: @mugnithobes1scents</a>
+      <a href="https://www.instagram.com/@mugnithobes1scents" target="_blank" rel="noopener">Instagram: @mugnithobes1scents</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<section id="manager">
+  <div class="manager-box">
+    <div class="title">
+      <h2>Manage Products</h2>
+      <p>Add products and prices from this page. Changes are saved in this browser.</p>
+    </div>
+    <div class="manager-grid">
+      <input id="pName" placeholder="Product name">
+      <input id="pPrice" placeholder="Price (e.g. UGX 50,000)">
+      <input id="pImage" placeholder="Image filename (e.g. perfume-1.jpg)">
+      <input id="pCategory" placeholder="Category">
+      <textarea id="pDesc" placeholder="Product description"></textarea>
+    </div>
+    <button onclick="addProduct()">Add / Save Product</button>
+    <div id="adminProducts"></div>
+  </div>
+</section>
+
+<footer>© 2026 HAM Shopping Ground. Block A, Shop No. 111. All rights reserved.</footer>
+
+<script>
+const defaultProducts = [
+{name:"Traditional Thobes",price:"",image:"IMG_8648.JPG",category:"Thobes",desc:"Elegant men's traditional wear."},
+{name:"Premium Thobes",price:"",image:"IMG_8649.JPG",category:"Thobes",desc:"Classic styles with a refined finish."},
+{name:"Classic Thobes",price:"",image:"IMG_8650.JPG",category:"Thobes",desc:"Timeless traditional style."},
+{name:"Tharwah Silver",price:"",image:"IMG_8706.JPG",category:"Men's scents",desc:"Premium fragrance."},
+{name:"Tharwah Gold",price:"",image:"IMG_8707.JPG",category:"Men's scents",desc:"Rich and distinctive fragrance."},
+{name:"Gulbahar Collection",price:"",image:"IMG_8708.JPG",category:"Women's scents",desc:"Elegant fragrance selection."},
+{name:"Lattafa Mayar Cherry Intense",price:"",image:"perfume-1.jpg",category:"Women's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Lattafa Mayar Natural Intense",price:"",image:"perfume-2.jpg",category:"Women's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Ameer Al Oudh",price:"",image:"perfume-3.jpg",category:"Men's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Oud Al Layl",price:"",image:"perfume-4.jpg",category:"Men's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Badee Al Oud",price:"",image:"perfume-5.jpg",category:"Men's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Badee Al Oud Honor & Glory",price:"",image:"perfume-6.jpg",category:"Men's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Badee Al Oud Sublime",price:"",image:"perfume-7.jpg",category:"Men's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Badee Al Oud Amethyst",price:"",image:"perfume-8.jpg",category:"Men's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Premium Fragrance Collection",price:"",image:"perfume-9.jpg",category:"Women's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Premium Arabic Fragrance",price:"",image:"perfume-10.jpg",category:"Men's scents",desc:"Available at HAM Shopping Ground."},
+{name:"Ajwa Al Madina Dates",price:"",image:"",category:"Other",desc:"Ajwa Al Madina pack available."},
+{name:"Zamzam Water 5L",price:"",image:"",category:"Other",desc:"5L bottle available."},
+{name:"Quran",price:"",image:"quran-preview.jpg",video:"quran-product.MOV",category:"Other",desc:"Beautiful Quran available for sale at HAM Shopping Ground."}
+];
+
+let products = JSON.parse(localStorage.getItem("mugniHamProducts") || "null") || defaultProducts;
+function saveProducts(){localStorage.setItem("mugniHamProducts",JSON.stringify(products));}
+
+function cardHTML(p){
+  const media=p.video
+    ? `<video controls playsinline preload="metadata" poster="${p.image||""}"><source src="${p.video}" type="video/quicktime"><source src="${p.video}" type="video/mp4"></video>`
+    : p.image ? `<img src="${p.image}" alt="${escapeHTML(p.name)}">`
+    : `<div style="font-size:28px;font-weight:900;color:#80652f">${escapeHTML(p.category||"PRODUCT")}</div>`;
+  return `<article class="card"><div class="card-media">${media}</div><div class="card-body">
+    <h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.desc||"")}</p>
+    <p class="price">${p.price?escapeHTML(p.price):"Price: Contact us"}</p>
+    <a class="order" href="https://wa.me/256701707471?text=${encodeURIComponent("Hello HAM Shopping Ground, I want to order: "+p.name+(p.price?" - "+p.price:""))}">Order on WhatsApp</a>
+  </div></article>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+function renderInto(id,list){const el=document.getElementById(id);if(el)el.innerHTML=list.length?list.map(cardHTML).join(""):"<p style='grid-column:1/-1;text-align:center;color:#687586'>Products coming soon.</p>";}
+function renderProducts(){
+  renderInto("productGrid",products);
+  renderInto("thobesGrid",products.filter(p=>p.category==="Thobes"));
+  renderInto("mensGrid",products.filter(p=>p.category==="Men's scents"));
+  renderInto("womensGrid",products.filter(p=>p.category==="Women's scents"));
+  renderInto("deodorantsGrid",products.filter(p=>p.category==="Deodorants"));
+  renderInto("bodySpraysGrid",products.filter(p=>p.category==="Body sprays"));
+  renderAdmin();
+}
+function filterCategory(category,btn){
+  document.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+  renderInto("productGrid",category==="All"?products:products.filter(p=>p.category===category));
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+function runSearch(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  renderInto("productGrid",q?products.filter(p=>(p.name+" "+p.category+" "+p.desc).toLowerCase().includes(q)):products);
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch();});
+
+function renderAdmin(){
+  const box=document.getElementById("adminProducts");if(!box)return;
+  box.innerHTML=products.map((p,i)=>`<div class="admin-row"><strong style="flex:1">${escapeHTML(p.name)}</strong><span>${escapeHTML(p.price||"No price")}</span><button onclick="editProduct(${i})">Edit</button><button class="delete" onclick="deleteProduct(${i})">Delete</button></div>`).join("");
+}
+function addProduct(){
+  const p={name:pName.value.trim(),price:pPrice.value.trim(),image:pImage.value.trim(),category:pCategory.value.trim()||"Other",desc:pDesc.value.trim()};
+  if(!p.name){alert("Please enter a product name.");return;}
+  products.push(p);saveProducts();renderProducts();
+  ["pName","pPrice","pImage","pCategory","pDesc"].forEach(id=>document.getElementById(id).value="");
+  alert("Product added.");
+}
+function editProduct(i){
+  const price=prompt("Enter price for "+products[i].name,products[i].price||"");
+  if(price!==null){products[i].price=price;saveProducts();renderProducts();}
+}
+function deleteProduct(i){
+  if(confirm("Remove "+products[i].name+"?")){products.splice(i,1);saveProducts();renderProducts();}
+}
+document.addEventListener("DOMContentLoaded",renderProducts);
+</script>
+<div class="qr-box"><h2>Get Mugni Thobes on your phone</h2><p>Scan this QR code to open the Mugni Thobes app and install it.</p><img src="mugni-qr-code.png" alt="Mugni Thobes QR code"><small>https://mugnihamshopready.vercel.app</small></div>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));}</script>
+</body>
+</html>
